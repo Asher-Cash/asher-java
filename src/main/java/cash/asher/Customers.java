@@ -4,6 +4,7 @@ import cash.asher.model.Customer;
 import cash.asher.model.ListResult;
 import cash.asher.param.CustomerCreateParams;
 import cash.asher.param.CustomerListParams;
+import cash.asher.param.CustomerUpdateParams;
 
 import java.util.stream.Stream;
 
@@ -60,6 +61,15 @@ public final class Customers {
     /** Creates a customer with an explicit idempotency key. */
     public Customer create(CustomerCreateParams params, String idempotencyKey) {
         var envelope = client.post(PATH, params, idempotencyKey);
+        return client.parseObject(envelope, "customer", Customer.class);
+    }
+
+    /**
+     * Replaces a customer's details. Any field left null is cleared, so set the current value of
+     * everything you want to keep.
+     */
+    public Customer update(long id, CustomerUpdateParams params) {
+        var envelope = client.put(PATH + "/" + id, params);
         return client.parseObject(envelope, "customer", Customer.class);
     }
 }
