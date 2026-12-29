@@ -105,6 +105,7 @@ Every resource is reachable off the client: `client.paymentLinks()`, `client.inv
 | `paymentLinks` | `list()` / `list(PaymentLinkListParams)`          | `GET /v1/payment-links`                  | `payment_links:read`     |
 | `paymentLinks` | `listAutoPaging(...)` → `Stream<PaymentLink>`     | `GET /v1/payment-links` (repeated)       | `payment_links:read`     |
 | `paymentLinks` | `create(PaymentLinkCreateParams[, idemKey])`      | `POST /v1/payment-links`                 | `payment_links:write`    |
+| `paymentLinks` | `update(long id, PaymentLinkUpdateParams)`        | `PUT /v1/payment-links/{id}`             | `payment_links:write`    |
 | `paymentLinks` | `deactivate(long id)`                             | `PUT /v1/payment-links/{id}/deactivate`  | `payment_links:write`    |
 | `invoices`     | `list()` / `list(InvoiceListParams)`              | `GET /v1/invoices`                       | `invoices:read`          |
 | `invoices`     | `listAutoPaging(...)` → `Stream<Invoice>`         | `GET /v1/invoices` (repeated)            | `invoices:read`          |
@@ -117,7 +118,23 @@ Every resource is reachable off the client: `client.paymentLinks()`, `client.inv
 | `customers`    | `list()` / `list(CustomerListParams)`             | `GET /v1/customers`                      | `customers:read`         |
 | `customers`    | `listAutoPaging(...)` → `Stream<Customer>`        | `GET /v1/customers` (repeated)           | `customers:read`         |
 | `customers`    | `create(CustomerCreateParams[, idemKey])`         | `POST /v1/customers`                     | `customers:write`        |
+| `customers`    | `update(long id, CustomerUpdateParams)`           | `PUT /v1/customers/{id}`                 | `customers:write`        |
 | —              | `Webhook.constructEvent(payload, sig, secret[, tolerance])` | *(local verification only, no HTTP)* | — |
+
+`paymentLinks().update` and `customers().update` replace the record: any field you leave out is
+cleared, so pass the current value of everything you want to keep. The one exception
+is a payment link's `productId`, which stays as it is when you leave it out (`0` goes
+back to your default product). A link's amount, asset and currency can't be changed
+after it is created.
+
+```java
+client.customers().update(customer.id(), CustomerUpdateParams.builder()
+        .email(customer.email())
+        .name(customer.name())
+        .phone("+2348012345678")
+        .notes(customer.notes())
+        .build());
+```
 
 `list(...)` methods return a `ListResult<T>` with `.data()` (the current page, `List<T>`) and
 `.total()` (the grand total matching the query across *all* pages, not just this one).

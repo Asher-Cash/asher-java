@@ -4,6 +4,7 @@ import cash.asher.model.ListResult;
 import cash.asher.model.PaymentLink;
 import cash.asher.param.PaymentLinkCreateParams;
 import cash.asher.param.PaymentLinkListParams;
+import cash.asher.param.PaymentLinkUpdateParams;
 
 import java.util.stream.Stream;
 
@@ -60,6 +61,16 @@ public final class PaymentLinks {
     /** Creates a payment link with an explicit idempotency key. */
     public PaymentLink create(PaymentLinkCreateParams params, String idempotencyKey) {
         var envelope = client.post(PATH, params, idempotencyKey);
+        return client.parseObject(envelope, "payment_link", PaymentLink.class);
+    }
+
+    /**
+     * Replaces a payment link's details. Any field left null is cleared (a null expiry removes it),
+     * so set the current value of everything you want to keep. The one exception is the product:
+     * left null, the link keeps it. The amount, asset and currency can't be changed.
+     */
+    public PaymentLink update(long id, PaymentLinkUpdateParams params) {
+        var envelope = client.put(PATH + "/" + id, params);
         return client.parseObject(envelope, "payment_link", PaymentLink.class);
     }
 
