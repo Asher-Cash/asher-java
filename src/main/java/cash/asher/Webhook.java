@@ -111,8 +111,9 @@ public final class Webhook {
         String id = root.path("id").asText(null);
         String type = root.path("type").asText(null);
         long created = root.path("created").asLong();
+        boolean livemode = root.path("livemode").asBoolean();
         JsonNode data = root.get("data");
-        return new Event(id, type, created, data);
+        return new Event(id, type, created, livemode, data);
     }
 
     private static Map<String, String> parseSignatureHeader(String header, String payload) {

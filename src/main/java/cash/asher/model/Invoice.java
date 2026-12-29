@@ -22,6 +22,9 @@ import java.time.Instant;
  * @param customerEmail   billed customer's email, nullable
  * @param businessName    merchant's business name
  * @param createdAt       creation timestamp
+ * @param productId       the product shown at checkout; {@code null} means your account's
+ *                         default product
+ * @param productName     name of that product, nullable
  */
 public record Invoice(
         long id,
@@ -38,6 +41,8 @@ public record Invoice(
         String invoiceNumber,
         String customerEmail,
         String businessName,
-        Instant createdAt
+        Instant createdAt,
+        Long productId,
+        String productName
 ) {
 }

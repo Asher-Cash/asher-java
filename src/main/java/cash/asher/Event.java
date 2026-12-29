@@ -15,9 +15,10 @@ import com.fasterxml.jackson.databind.JsonNode;
  * @param type    event type, e.g. {@code "payment.succeeded"}, {@code "payment.failed"},
  *                {@code "invoice.paid"}, or {@code "ping"}
  * @param created unix timestamp (seconds) the event was created
+ * @param livemode {@code true} for real payments, {@code false} for test mode
  * @param data    event payload, shape depends on {@link #type()}
  */
-public record Event(String id, String type, long created, JsonNode data) {
+public record Event(String id, String type, long created, boolean livemode, JsonNode data) {
 
     /** Converts {@link #data()} into the given type, e.g. {@code cash.asher.model.PaymentEventData}. */
     public <T> T dataAs(Class<T> type) {
