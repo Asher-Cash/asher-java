@@ -14,29 +14,49 @@ customers.
 
 ## Install
 
+The package is not on Maven Central yet. Until it is, install it from GitHub through
+[JitPack](https://jitpack.io).
+
 ### Gradle (Kotlin DSL)
 
 ```kotlin
+repositories {
+    mavenCentral()
+    maven { url = uri("https://jitpack.io") }
+}
+
 dependencies {
-    implementation("cash.asher:asher-java:0.1.0")
+    implementation("com.github.Asher-Cash:asher-java:main-SNAPSHOT")
 }
 ```
 
 ### Gradle (Groovy DSL)
 
 ```groovy
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
 dependencies {
-    implementation 'cash.asher:asher-java:0.1.0'
+    implementation 'com.github.Asher-Cash:asher-java:main-SNAPSHOT'
 }
 ```
 
 ### Maven
 
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>cash.asher</groupId>
+    <groupId>com.github.Asher-Cash</groupId>
     <artifactId>asher-java</artifactId>
-    <version>0.1.0</version>
+    <version>main-SNAPSHOT</version>
 </dependency>
 ```
 

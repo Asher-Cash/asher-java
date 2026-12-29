@@ -26,6 +26,9 @@ import java.time.Instant;
  * @param source          {@code "dashboard"} or {@code "api"} depending on how the link was created
  * @param totalCollected  running total collected through this link
  * @param createdAt       creation timestamp
+ * @param productId       the product shown at checkout; {@code null} means your account's
+ *                         default product
+ * @param productName     name of that product, nullable
  */
 public record PaymentLink(
         long id,
@@ -47,6 +50,8 @@ public record PaymentLink(
         boolean isRecurring,
         String source,
         double totalCollected,
-        Instant createdAt
+        Instant createdAt,
+        Long productId,
+        String productName
 ) {
 }

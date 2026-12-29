@@ -11,7 +11,8 @@ import java.time.Instant;
  * @param status          transaction status (e.g. {@code "COMPLETED"})
  * @param amount          gross amount
  * @param amountUsd       USD-equivalent amount, nullable
- * @param localAmount     local-currency amount; currently always {@code null} (known server-side gap)
+ * @param localAmount     amount in {@link #localCurrency()}; {@code null} when no local value was
+ *                         recorded
  * @param localCurrency   merchant's local settlement currency, nullable
  * @param assetSymbol     asset symbol (e.g. {@code "USDC"}), nullable
  * @param network         blockchain network, nullable
@@ -21,6 +22,10 @@ import java.time.Instant;
  * @param invoiceId       associated invoice id, nullable
  * @param invoiceNumber   associated invoice number, nullable
  * @param createdAt       transaction creation timestamp
+ * @param receivedAmount  what actually arrived, in the crypto asset; can differ from
+ *                         {@link #amount()}
+ * @param surplusAmount   how much more than {@link #amount()} arrived; 0 if none
+ * @param fees            fee and VAT breakdown; {@code null} on older payments
  */
 public record PaymentEventData(
         Long transactionId,
@@ -36,6 +41,9 @@ public record PaymentEventData(
         Long paymentLinkId,
         Long invoiceId,
         String invoiceNumber,
-        Instant createdAt
+        Instant createdAt,
+        Double receivedAmount,
+        Double surplusAmount,
+        FeeBreakdown fees
 ) {
 }

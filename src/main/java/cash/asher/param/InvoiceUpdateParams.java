@@ -14,6 +14,10 @@ import java.util.Objects;
  * @param assetId       nullable
  * @param customerName  required
  * @param customerEmail nullable
+ * @param currency      optional; amounts are always in your account's currency (e.g. NGN), and
+ *                       if sent, this must match it
+ * @param productId     which of your products to show at checkout; omit to keep the current
+ *                       one, or send 0 to go back to your default product
  */
 public record InvoiceUpdateParams(
         String notes,
@@ -21,7 +25,9 @@ public record InvoiceUpdateParams(
         Instant dueDate,
         String assetId,
         String customerName,
-        String customerEmail
+        String customerEmail,
+        String currency,
+        Long productId
 ) {
     public InvoiceUpdateParams {
         Objects.requireNonNull(amount, "amount is required");
@@ -39,6 +45,8 @@ public record InvoiceUpdateParams(
         private String assetId;
         private String customerName;
         private String customerEmail;
+        private String currency;
+        private Long productId;
 
         public Builder notes(String notes) {
             this.notes = notes;
@@ -70,9 +78,19 @@ public record InvoiceUpdateParams(
             return this;
         }
 
+        public Builder currency(String currency) {
+            this.currency = currency;
+            return this;
+        }
+
+        public Builder productId(Long productId) {
+            this.productId = productId;
+            return this;
+        }
+
         public InvoiceUpdateParams build() {
             return new InvoiceUpdateParams(notes, amount, dueDate, assetId, customerName,
-                    customerEmail);
+                    customerEmail, currency, productId);
         }
     }
 }

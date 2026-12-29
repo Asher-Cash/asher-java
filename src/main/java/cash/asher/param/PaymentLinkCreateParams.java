@@ -18,6 +18,8 @@ import java.util.Objects;
  * @param isFixedAmount nullable
  * @param isSingleUse   nullable
  * @param isRecurring   nullable
+ * @param productId     which of your products to show at checkout; omit to use your default
+ *                       product
  */
 public record PaymentLinkCreateParams(
         String title,
@@ -31,7 +33,8 @@ public record PaymentLinkCreateParams(
         String redirectUrl,
         Boolean isFixedAmount,
         Boolean isSingleUse,
-        Boolean isRecurring
+        Boolean isRecurring,
+        Long productId
 ) {
     public PaymentLinkCreateParams {
         Objects.requireNonNull(title, "title is required");
@@ -54,6 +57,7 @@ public record PaymentLinkCreateParams(
         private Boolean isFixedAmount;
         private Boolean isSingleUse;
         private Boolean isRecurring;
+        private Long productId;
 
         public Builder title(String title) {
             this.title = title;
@@ -115,10 +119,15 @@ public record PaymentLinkCreateParams(
             return this;
         }
 
+        public Builder productId(Long productId) {
+            this.productId = productId;
+            return this;
+        }
+
         public PaymentLinkCreateParams build() {
             return new PaymentLinkCreateParams(title, amount, assetId, currency, expiresAt,
                     minAmount, maxAmount, description, redirectUrl, isFixedAmount, isSingleUse,
-                    isRecurring);
+                    isRecurring, productId);
         }
     }
 }

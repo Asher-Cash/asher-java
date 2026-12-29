@@ -16,8 +16,8 @@ import java.time.Instant;
  * @param amountUsd       USD-equivalent amount, nullable
  * @param feeAmount       Asher's fee amount
  * @param customerId      associated customer id, nullable
- * @param localAmount     local-currency amount; currently always {@code null} (a known
- *                         server-side gap) — don't rely on this field being populated
+ * @param localAmount     amount in {@link #localCurrency()}; {@code null} when no local value was
+ *                         recorded
  * @param feeCurrency     currency the fee was charged in
  * @param assetSymbol     asset symbol (e.g. {@code "USDC"}), nullable
  * @param assetNetwork    network the asset was received on, nullable
@@ -27,6 +27,12 @@ import java.time.Instant;
  * @param senderAddress   payer's on-chain address, nullable
  * @param receiverAddress deposit address funds were received at, nullable
  * @param createdAt       creation timestamp
+ * @param receivedAmount  what actually arrived, in the crypto asset; can differ from
+ *                         {@link #amount()}
+ * @param conversionRate  naira per coin when converted: the quoted rate until sold, then the
+ *                         sale rate; {@code null} if kept in crypto
+ * @param conversionNgn   naira value the payment was converted to, nullable
+ * @param fees            fee and VAT breakdown; {@code null} on older payments
  */
 public record Transaction(
         long id,
@@ -48,6 +54,10 @@ public record Transaction(
         String localCurrency,
         String senderAddress,
         String receiverAddress,
-        Instant createdAt
+        Instant createdAt,
+        Double receivedAmount,
+        Double conversionRate,
+        Double conversionNgn,
+        FeeBreakdown fees
 ) {
 }
